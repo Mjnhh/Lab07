@@ -1,0 +1,38 @@
+@model Lab07.Models.Product
+
+<h2>SỬA SẢN PHẨM</h2>
+<hr />
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Image" type="hidden" />
+    <div class="form-group mb-2">
+        <label>Tên sản phẩm</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label>Giá</label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label>Loại sản phẩm</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categories">
+            <option value="">-- Chọn loại --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="form-group mb-2">
+        <label>Hình ảnh hiện tại</label><br />
+        @if (!string.IsNullOrEmpty(Model.Image))
+        {
+            <img src="~/images/@Model.Image" width="120" />
+        }
+    </div>
+    <div class="form-group mb-2">
+        <label>Đổi hình ảnh (tùy chọn)</label>
+        <input name="FHinh" type="file" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Cập nhật</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Quay lại</a>
+</form>

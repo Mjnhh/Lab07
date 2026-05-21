@@ -1,0 +1,19 @@
+@model Lab07.Models.Product
+
+<h2>XÓA SẢN PHẨM</h2>
+<hr />
+<p>Bạn có chắc muốn xóa sản phẩm này?</p>
+<ul>
+    <li>Tên: <b>@Model.Name</b></li>
+    <li>Giá: <b>@Model.Price.ToString("N0") vnđ</b></li>
+    <li>Loại: <b>@Model.Category?.Name</b></li>
+    @if (!string.IsNullOrEmpty(Model.Image))
+    {
+        <li>Hình ảnh: <br /><img src="~/images/@Model.Image" width="150" /></li>
+    }
+</ul>
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+</form>
